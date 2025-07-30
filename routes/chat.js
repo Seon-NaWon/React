@@ -4,7 +4,9 @@ const axios = require('axios');
 
 const GEMINI_API_KEY = 'AIzaSyDg4IY7QyUcNR4k_cU2fm-z9hyOsaa4tQo';
 
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-pro:generateContent?key=${GEMINI_API_KEY}`;
+
+
 
 async function callGemini(message) {
   return axios.post(GEMINI_URL, {
