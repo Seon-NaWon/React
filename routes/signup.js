@@ -18,6 +18,10 @@ router.post('/', (req, res) => {
    
   } = req.body;
 
+
+  // encryptPw = pw aria key 를 통해서 암호화진행
+  // ? 대신에 encrtptPW 넣는 식으로 ?
+   
   // (2) MySQL에 INSERT 쿼리 작성 (수정/추가)
   const sql = `
     INSERT INTO USERS 
