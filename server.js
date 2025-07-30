@@ -21,6 +21,9 @@ const loginRouter = require('./routes/login');
 // 7. signup 라우터 모듈 불러오기 (routes/signup.js - 회원가입 관련 API 분리)
 const signupRouter = require('./routes/signup');
 
+// chatbot 라우터 모듈 불러오기 (chatbot 추가)
+const chatRouter = require('./routes/chat');
+
 // --- 라우터 연결 ---
 // 8. '/api/login' 경로에 loginRouter를 연결
 //    즉, /api/login으로 시작하는 모든 요청(POST 등)은 loginRouter에서 처리하게 됨
@@ -29,6 +32,10 @@ app.use('/api/login', loginRouter);
 // 9. '/api/signup' 경로에 signupRouter를 연결
 //    즉, /api/signup으로 시작하는 모든 요청은 signupRouter에서 처리하게 됨
 app.use('/api/signup', signupRouter);
+
+// '/api/chat' 경로에 chatRouter를 연결
+//     즉, /api/chat으로 시작하는 POST 요청은 chatRouter에서 처리하게 됨
+app.use('/api/chat', chatRouter);
 
 // --- (테스트용 기본 라우트) ---
 // 10. 서버 루트('/')로 GET 요청이 왔을 때 '서버 실행 중!'이라는 메시지 응답
