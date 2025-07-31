@@ -27,6 +27,10 @@ const chatRouter = require('./routes/chat');
 // [★추가] 날씨 라우터 모듈 불러오기
 const weatherRouter = require('./routes/weather');   // 파일 경로와 파일명 맞게!
 
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger'); // 실제 swagger 설정 위치
+
+
 // --- 라우터 연결 ---
 // 8. '/api/login' 경로에 loginRouter를 연결
 //    즉, /api/login으로 시작하는 모든 요청(POST 등)은 loginRouter에서 처리하게 됨
@@ -43,6 +47,8 @@ app.use('/api/chat', chatRouter);
 // [★추가] 날씨 API 라우터 연결
 app.use('/api/weather', weatherRouter);   // 이 한 줄만 추가하면 weather.js 모듈이 /api/weather 경로에 연결!
 
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 // --- (테스트용 기본 라우트) ---
 // 10. 서버 루트('/')로 GET 요청이 왔을 때 '서버 실행 중!'이라는 메시지 응답
 //     주로 서버가 구동 중인지 즉시 확인할 때 사용
@@ -52,11 +58,11 @@ app.get('/', (req, res) => {
 
 // --- 서버 실행 ---
 // 11. 사용할 포트 번호를 상수로 선언 (여기서는 3001번)
-const PORT = 3001;
+const PORT = 8090;
 
 // 12. 서버 구동을 시작 (클라이언트 요청을 받기 시작)
 //     listen의 첫 번째 인자는 포트, 두 번째는 서버 실행 직후 실행될 함수(콜백)
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0',() => {
   // 서버 실행 시 콘솔에 표시
   console.log(`서버가 http://localhost:${PORT} 에서 실행 중`);
 });

@@ -8,6 +8,51 @@ const GEMINI_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-2
 // 🧠 대화 히스토리 (최신 대화만 유지)
 let history = [];
 
+/**
+ * @swagger
+ * /api/chat:
+ *   post:
+ *     summary: Gemini 챗봇에 메시지 전송
+ *     description: 사용자의 메시지를 받아 Google Gemini 인공지능 챗봇과 대화합니다.
+ *     tags: [Chat]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - message
+ *             properties:
+ *               message:
+ *                 type: string
+ *                 description: 사용자의 입력 메시지
+ *           example:
+ *             message: "안녕, 오늘 날씨 어때?"
+ *     responses:
+ *       200:
+ *         description: 챗봇 응답 반환
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 reply:
+ *                   type: string
+ *                   example: "안녕하세요! 오늘은 맑고 따뜻한 날씨입니다."
+ *       500:
+ *         description: Gemini API 호출 오류
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 reply:
+ *                   type: string
+ *                   example: "Gemini API 호출 중 오류가 발생했습니다."
+ */
+
+
 router.post('/', async (req, res) => {
   const { message } = req.body;
   console.log("📨 받은 메시지:", message);

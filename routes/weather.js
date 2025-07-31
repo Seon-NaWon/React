@@ -5,6 +5,82 @@ const router = express.Router();
 const KAKAO_REST_API_KEY = 'af0270fabe19496951d5c38c7f701ee4'; // 카카오 REST 키 (문자열, 내 키로 변경)
 const KMA_SERVICE_KEY = '7M7Jjlie8MtE6NDjvNnW6vjJM2r5gG0wmcohmKoy6P6O2dy55W2lXZZuUL3m9or1GUWXK8e35t2jLHBiwea6/w=='; // 기상청 디코딩(원본) 키 (문자열, 내 키로 변경)
 
+
+/**
+ * @swagger
+ * /api/weather:
+ *   post:
+ *     summary: 도로명 주소로 오늘의 기상정보 조회
+ *     description: |
+ *       도로명 주소를 받아 실시간 현재 기온, 최고/최저 기온(℃) 등을 반환합니다.
+ *       카카오 지오코딩 + 기상청 예보 API 활용.
+ *     tags:
+ *       - Weather
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - address
+ *             properties:
+ *               address:
+ *                 type: string
+ *                 description: "조회할 도로명 주소 (예: '서울특별시 강남구 테헤란로 212')"
+ *           example:
+ *             address: "서울특별시 강남구 테헤란로 212"
+ *     responses:
+ *       200:
+ *         description: |
+ *           날씨 정보 반환. 
+ *           단, 실제 기온 데이터가 없으면 각 항목이 null로 반환될 수 있습니다.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 temp:
+ *                   type: string
+ *                   nullable: true
+ *                   description: "현재 기온(℃)"
+ *                   example: "27"
+ *                 tmx:
+ *                   type: string
+ *                   nullable: true
+ *                   description: "오늘 최고기온(℃)"
+ *                   example: "31"
+ *                 tmn:
+ *                   type: string
+ *                   nullable: true
+ *                   description: "오늘 최저기온(℃)"
+ *                   example: "21"
+ *                 address:
+ *                   type: string
+ *                   description: "요청한 도로명 주소"
+ *                   example: "서울특별시 강남구 테헤란로 212"
+ *                 baseDate:
+ *                   type: string
+ *                   description: "기상청 기준 날짜(YYYYMMDD)"
+ *                   example: "20240731"
+ *                 baseTime:
+ *                   type: string
+ *                   description: "기상청 기준 시간(HHmm)"
+ *                   example: "1100"
+ *       500:
+ *         description: 서버/외부API 오류(주소변환 실패, 기상청 data 없음 등)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "주소 변환 실패"
+ */
+
+
+
 /**
  * 1. 위경도 → 기상청 격자(nx, ny) 변환 함수
  * (LCC DFS 공식 사용 / 기상청 문서 참고)

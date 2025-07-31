@@ -2,6 +2,73 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/db'); // db.js 위치에 따라 경로 수정
 
+/**
+ * @swagger
+ * /api/login:
+ *   post:
+ *     summary: 사용자 로그인
+ *     description: 아이디(ID)와 비밀번호(PW)를 받아 로그인을 수행합니다.
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - id
+ *               - pw
+ *             properties:
+ *               id:
+ *                 type: string
+ *                 description: 사용자 아이디
+ *               pw:
+ *                 type: string
+ *                 description: 비밀번호(평문 또는 암호화)
+ *           example:
+ *             id: "hong123"
+ *             pw: "testpw123!"
+ *     responses:
+ *       200:
+ *         description: 로그인 결과
+ *         content:
+ *           application/json:
+ *             schema:
+ *               oneOf:
+ *                 - type: object
+ *                   properties:
+ *                     success:
+ *                       type: boolean
+ *                       example: true
+ *                     msg:
+ *                       type: string
+ *                       example: 로그인 성공!
+ *                 - type: object
+ *                   properties:
+ *                     success:
+ *                       type: boolean
+ *                       example: false
+ *                     msg:
+ *                       type: string
+ *                       example: 존재하지 않는 아이디입니다.
+ *       500:
+ *         description: DB 연결 또는 조회 오류 (서버 에러)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 msg:
+ *                   type: string
+ *                   example: DB 연결 또는 조회 오류
+ *                 error:
+ *                   type: string
+ *                   example: "Connection refused"
+ */
+
 // ----------------------
 // 실제 로그인 API 라우터
 // ----------------------
